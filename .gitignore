@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+data/results/llm-only-*.json
+data/results/rag-run*.json

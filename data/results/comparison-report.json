@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-06-19T07:17:53.885Z",
+  "totalSamples": 200,
+  "runs": 3,
+  "llmOnly": {
+    "structureAccuracy": 100,
+    "sumAccuracy": 100,
+    "dominantMatch": 74,
+    "top3Match": 95,
+    "similarPairAccuracy": 84,
+    "avgLatencyMs": 881.01,
+    "consistencyStdDev": 1.6431021512683825,
+    "totalSamples": 200,
+    "details": {
+      "dominantMatches": 148,
+      "top3Matches": 190,
+      "structureValid": 200,
+      "sumValid": 200,
+      "similarPairCorrect": 21,
+      "similarPairTotal": 25
+    }
+  },
+  "rag": {
+    "structureAccuracy": 100,
+    "sumAccuracy": 100,
+    "dominantMatch": 97,
+    "top3Match": 100,
+    "similarPairAccuracy": 100,
+    "avgLatencyMs": 1352.47,
+    "consistencyStdDev": 0.37106671905968935,
+    "totalSamples": 200,
+    "details": {
+      "dominantMatches": 194,
+      "top3Matches": 200,
+      "structureValid": 200,
+      "sumValid": 200,
+      "similarPairCorrect": 25,
+      "similarPairTotal": 25
+    }
+  },
+  "improvement": {
+    "dominantMatch": "+23.0%",
+    "top3Match": "+5.0%",
+    "similarPairAccuracy": "+16.0%",
+    "consistencyStdDev": "-1.27 (RAG 더 일관적)",
+    "avgLatencyMs": "+471ms (RAG 느림)"
+  },
+  "verdict": "🟡 RAG 도입 권장: 부분적 개선 확인. 프로덕션 적용 전 추가 검증 권장"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "diary-rag-experiment",
+  "version": "1.0.0",
+  "description": "감정 분류 RAG vs LLM 비교 실험",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "setup-db": "ts-node src/vector-store/setup.ts",
+    "seed": "ts-node scripts/seed-gold-data.ts",
+    "experiment": "ts-node scripts/run-experiment.ts",
+    "evaluate": "ts-node src/evaluation/report.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "pg": "^8.16.3",
+    "dotenv": "^16.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/pg": "^8.15.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}
