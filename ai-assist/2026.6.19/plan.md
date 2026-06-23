@@ -39,12 +39,19 @@ Phase 3   실험 실행                    ✅ (6/19)
   ├─ 평가 시스템 (메트릭 계산)           ✅ 구현 + 실행 완료
   └─ 비교 리포트 생성                   ✅ 저장 완료
 
-Phase 4   2차 검증 (실제 대화록)         ⏸ 추후
-  ├─ 실제 사용자 대화록 샘플 수집
+Phase 4   Swagger UI 테스트 서버         ⏳ 다음 작업
+  ├─ Express + Swagger 서버 구축
+  ├─ POST /classify/llm-only 엔드포인트
+  ├─ POST /classify/rag 엔드포인트
+  ├─ POST /classify/compare 엔드포인트 (두 결과 나란히 비교)
+  └─ 직접 텍스트 입력 → 감정 분류 결과 확인 가능
+
+Phase 5   2차 검증 (실제 대화록)         ⏸ Phase 4 이후
+  ├─ Swagger에서 실제 사용자 대화록 복붙 테스트
   ├─ 대화록 → 요약 → RAG 검색 파이프라인
   └─ 실제 환경 정확도 재검증
 
-Phase 5   DIARY_BE 적용 검토            ⏸ Phase 4 이후
+Phase 6   DIARY_BE 적용 검토            ⏸ Phase 5 이후
   └─ 2차 검증 통과 시 프로덕션 적용
 ```
 
@@ -172,7 +179,8 @@ scripts/seed-gold-data.ts
 - [x] RAG + CRAG 분류기 구현 (gemini-3.1-flash-lite)
 - [x] 평가 시스템 구현
 - [x] 실험 실행 + 비교 리포트 생성 (완료, data/results/)
-- [ ] 실제 대화록 기반 2차 검증 (추후)
+- [ ] Swagger UI 테스트 서버 구축 (다음 작업)
+- [ ] 실제 대화록 기반 2차 검증 (Swagger에서 직접 테스트)
 - [ ] DIARY_BE 적용 판단 (2차 검증 후)
 
 ---

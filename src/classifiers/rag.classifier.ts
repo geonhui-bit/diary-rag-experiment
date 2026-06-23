@@ -52,8 +52,8 @@ function buildRAGPrompt(examples: SimilarExample[]): string {
     <emotion name="슬픔">구체적 상실/실패로 인한 감정. 원인이 명확함.</emotion>
     <emotion name="우울">원인 불명의 지속적 무기력. 특정 원인 없이 기분이 가라앉음.</emotion>
     <emotion name="외로움">관계 부재/고립감. 사람과의 연결이 부족하다는 느낌.</emotion>
-    <emotion name="화남">강한 분노, 공격적 감정. 대상에 대한 적대감.</emotion>
-    <emotion name="억울함">부당하다는 느낌, 방어적 감정. 공정하지 않은 대우에 대한 반응.</emotion>
+    <emotion name="화남">강한 분노, 공격적 감정. 대상에 대한 적대감이나 짜증.</emotion>
+    <emotion name="피곤">신체·수면 부족·과로로 인한 에너지 저하. 원인이 비교적 분명한 피로감.</emotion>
   </emotion_definitions>
 
   <distinction_rules>
@@ -61,7 +61,7 @@ function buildRAGPrompt(examples: SimilarExample[]): string {
     <rule pair="기쁨-뿌듯함">기쁨은 외부 자극에 의한 즐거움, 뿌듯함은 자기 노력의 결과에 대한 만족.</rule>
     <rule pair="슬픔-우울">슬픔은 구체적 원인(이별, 실패)이 있음. 우울은 원인 불명의 무기력.</rule>
     <rule pair="슬픔-외로움">슬픔은 상실/실패 중심. 외로움은 관계 부재/고립 중심.</rule>
-    <rule pair="화남-억울함">화남은 공격적 분노. 억울함은 부당함에 대한 방어적 감정.</rule>
+    <rule pair="우울-피곤">우울은 원인 불명의 무기력. 피곤은 과로·수면부족·운동 등 원인이 분명한 에너지 저하.</rule>
   </distinction_rules>
 
   <reference_examples>
@@ -76,6 +76,10 @@ ${exampleText}
     <rule>dominant은 가장 높은 점수를 가진 감정 이름.</rule>
     <rule>해당하지 않는 감정은 0점 가능. 0점은 여러 개 가능.</rule>
     <rule>텍스트가 너무 짧거나 감정 파악이 불가하면: 평온 100, 나머지 0.</rule>
+    <rule>각 감정에 점수를 부여할 때, 텍스트에서 해당 감정과 관련된 표현이나 맥락이 있는지 확인하라. 관련성이 없는 감정은 0점으로 처리하라.</rule>
+    <rule>합계 100을 맞추기 위해 관련 없는 감정에 점수를 억지로 분배하지 마라. 근거가 있는 감정들 사이에서 비율을 조정하라.</rule>
+    <rule>A:/Q: 형식 대화에서는 user(A) 발화를 점수의 주된 근거로 하라. assistant(Q)는 맥락만 참고하라.</rule>
+    <rule>대화 흐름에서 감정이 바뀌면 앞·뒤 모두 반영하되, 마지막 사용자(A) 반응에 더 비중을 두어라.</rule>
   </scoring_rules>
 </system_prompt>
 
@@ -94,7 +98,7 @@ function buildCRAGCorrectionPrompt(
     '슬픔-우울': '슬픔은 구체적 원인(이별, 실패)이 있음. 우울은 원인 불명의 무기력. 핵심: 원인의 구체성.',
     '슬픔-외로움': '슬픔은 상실/실패 중심. 외로움은 관계 부재/고립 중심. 핵심: 상실 vs 고립.',
     '우울-외로움': '우울은 전반적 무기력/의욕 상실. 외로움은 사람과의 연결 부족. 핵심: 무기력 vs 고립감.',
-    '화남-억울함': '화남은 공격적 분노(대상에 대한 적대감). 억울함은 부당함에 대한 방어적 감정. 핵심: 공격 vs 방어.',
+    '우울-피곤': '우울은 원인 불명의 무기력/기분 가라앉음. 피곤은 과로·수면부족 등 원인이 분명한 에너지 저하. 핵심: 원인 유무.',
   };
 
   const sorted = [confusedPair[0], confusedPair[1]].sort().join('-');
@@ -134,6 +138,7 @@ export async function classifyWithRAG(
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema: buildEmotionSchema() as any,
+      temperature: 0.2,
     },
   });
 

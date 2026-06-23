@@ -16,8 +16,24 @@ async function setup() {
       dominant VARCHAR(20) NOT NULL,
       category VARCHAR(20) DEFAULT 'general',
       situation VARCHAR(50),
+      source_type VARCHAR(10) DEFAULT 'diary',
+      verified BOOLEAN DEFAULT true,
       embedding VECTOR(768)
     )
+  `);
+
+  console.log('🔧 컬럼 마이그레이션 (source_type, verified)...');
+  await db.query(`
+    ALTER TABLE emotion_examples ADD COLUMN IF NOT EXISTS source_type VARCHAR(10) DEFAULT 'diary'
+  `);
+  await db.query(`
+    ALTER TABLE emotion_examples ADD COLUMN IF NOT EXISTS verified BOOLEAN DEFAULT true
+  `);
+  await db.query(`
+    UPDATE emotion_examples SET source_type = 'diary' WHERE source_type IS NULL
+  `);
+  await db.query(`
+    UPDATE emotion_examples SET verified = true WHERE verified IS NULL
   `);
 
   console.log('🔧 HNSW 인덱스 생성...');

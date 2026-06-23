@@ -32,8 +32,8 @@ async function seed() {
   const db = createClient();
   await db.connect();
 
-  await db.query('DELETE FROM emotion_examples');
-  console.log('🗑️  기존 데이터 삭제');
+  await db.query("DELETE FROM emotion_examples WHERE source_type = 'diary'");
+  console.log('🗑️  기존 diary 데이터 삭제');
 
   const texts = allEntries.map((e) => e.text);
   console.log('🔄 임베딩 생성 중...');
@@ -44,8 +44,8 @@ async function seed() {
   for (let i = 0; i < allEntries.length; i++) {
     const entry = allEntries[i];
     await db.query(
-      `INSERT INTO emotion_examples (diary_text, emotion_label, dominant, category, situation, embedding)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
+      `INSERT INTO emotion_examples (diary_text, emotion_label, dominant, category, situation, source_type, verified, embedding)
+       VALUES ($1, $2, $3, $4, $5, 'diary', true, $6)`,
       [
         entry.text,
         JSON.stringify(entry.emotions),

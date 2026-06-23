@@ -263,6 +263,29 @@ DIARY_RAG_EXPERIMENT/
 4. **실험 실행**: 200건 × 2그룹 × 3회 반복 = 1,200회 API 호출
 5. **결과 분석 + 비교 리포트 생성**
 
+### Phase 4: Swagger UI 테스트 서버 (수동 검증용)
+
+1. **Express + Swagger UI 서버 구현** (`src/server.ts`)
+2. **3개 REST 엔드포인트**:
+   - `POST /classify/llm-only` — LLM Only 감정 분류
+   - `POST /classify/rag` — RAG + CRAG 감정 분류
+   - `POST /classify/compare` — 두 방식 동시 실행 + 비교
+3. **Swagger UI** (`http://localhost:3000/api-docs`): 웹 브라우저에서 텍스트 입력 → 즉시 결과 확인
+4. **실행**: `npm run server`
+
+### Phase 5: 실제 대화록 2차 검증
+
+1. DIARY_BE의 실제 사용자 대화록 샘플 수집
+2. 대화록 → Swagger UI에 입력하여 LLM Only / RAG 비교
+3. 짧은 골드 데이터셋과 긴 대화록 사이의 성능 차이 확인
+4. 필요 시 골드 데이터셋에 대화록 기반 예시 추가
+
+### Phase 6: DIARY_BE 프로덕션 적용
+
+1. Cloud SQL에 pgvector 확장 활성화
+2. 공통 감정 분류 서비스(RAG/CRAG) NestJS 모듈 구현
+3. Personal Report → Diary AI Report 순차 적용
+
 ---
 
 ## 6. 예상 비용

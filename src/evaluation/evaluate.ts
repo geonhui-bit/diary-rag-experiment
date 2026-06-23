@@ -39,7 +39,7 @@ const SIMILAR_PAIRS: [string, string][] = [
   ['기쁨', '뿌듯함'],
   ['슬픔', '우울'],
   ['슬픔', '외로움'],
-  ['화남', '억울함'],
+  ['우울', '피곤'],
 ];
 
 function getTop3(emotions: Record<string, number>): string[] {

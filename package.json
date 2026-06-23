@@ -7,13 +7,19 @@
     "build": "tsc",
     "setup-db": "ts-node src/vector-store/setup.ts",
     "seed": "ts-node scripts/seed-gold-data.ts",
+    "seed:chat": "ts-node scripts/seed-chat-gold-data.ts",
     "experiment": "ts-node scripts/run-experiment.ts",
-    "evaluate": "ts-node src/evaluation/report.ts"
+    "evaluate": "ts-node src/evaluation/report.ts",
+    "server": "ts-node src/server.ts",
+    "test:phase63": "ts-node scripts/test-phase63-segment.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.5.0",
+    "express": "^5.2.1",
     "pg": "^8.16.3",
-    "dotenv": "^16.5.0"
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.7",

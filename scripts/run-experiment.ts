@@ -45,7 +45,7 @@ async function runLLMOnly(
       console.error(`  ❌ LLM Only [${runIndex + 1}] #${i + 1} 실패: ${err.message}`);
       results.push({
         text: entries[i].text,
-        emotions: { 기쁨: 0, 설렘: 0, 뿌듯함: 0, 평온: 100, 놀람: 0, 슬픔: 0, 우울: 0, 외로움: 0, 화남: 0, 억울함: 0 } as any,
+        emotions: { 기쁨: 0, 설렘: 0, 뿌듯함: 0, 평온: 100, 놀람: 0, 슬픔: 0, 우울: 0, 외로움: 0, 화남: 0, 피곤: 0 } as any,
         dominant: '평온',
         latencyMs: 0,
       });
@@ -86,7 +86,7 @@ async function runRAG(
       console.error(`  ❌ RAG [${runIndex + 1}] #${i + 1} 실패: ${err.message}`);
       results.push({
         text: entries[i].text,
-        emotions: { 기쁨: 0, 설렘: 0, 뿌듯함: 0, 평온: 100, 놀람: 0, 슬픔: 0, 우울: 0, 외로움: 0, 화남: 0, 억울함: 0 } as any,
+        emotions: { 기쁨: 0, 설렘: 0, 뿌듯함: 0, 평온: 100, 놀람: 0, 슬픔: 0, 우울: 0, 외로움: 0, 화남: 0, 피곤: 0 } as any,
         dominant: '평온',
         latencyMs: 0,
       });

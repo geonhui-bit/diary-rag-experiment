@@ -15,7 +15,7 @@ export function createClient(): Client {
 
 export const EMOTION_LIST = [
   '기쁨', '설렘', '뿌듯함', '평온', '놀람',
-  '슬픔', '우울', '외로움', '화남', '억울함',
+  '슬픔', '우울', '외로움', '화남', '피곤',
 ] as const;
 
 export type EmotionKey = typeof EMOTION_LIST[number];
