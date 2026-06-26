@@ -12,6 +12,8 @@ import {
 } from '../utils/conversation-format';
 import {
   aggregateEmotionScores,
+  applyResolutionDiscount,
+  capSegmentWeights,
   computeSegmentWeight,
   countUserChars,
   getDominant,
@@ -160,6 +162,22 @@ export async function classifyWithSegmentRAG(
     });
   }
 
+  const discountedEmotions = applyResolutionDiscount(
+    weightedScores.map((s) => s.emotions),
+  );
+  weightedScores.forEach((s, i) => {
+    s.emotions = discountedEmotions[i];
+  });
+
+  const cappedWeights = capSegmentWeights(weightedScores.map((s) => s.weight));
+  weightedScores.forEach((s, i) => {
+    s.weight = cappedWeights[i];
+  });
+  segmentResults.forEach((seg, i) => {
+    seg.weight = cappedWeights[i];
+  });
+
+  totalWeight = cappedWeights.reduce((s, w) => s + w, 0);
   for (const seg of segmentResults) {
     seg.weightShare =
       totalWeight > 0 ? ((seg.weight / totalWeight) * 100).toFixed(1) + '%' : '0%';

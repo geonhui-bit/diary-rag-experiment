@@ -11,7 +11,8 @@
     "experiment": "ts-node scripts/run-experiment.ts",
     "evaluate": "ts-node src/evaluation/report.ts",
     "server": "ts-node src/server.ts",
-    "test:phase63": "ts-node scripts/test-phase63-segment.ts"
+    "test:phase63": "ts-node scripts/test-phase63-segment.ts",
+    "test:phase66": "ts-node scripts/test-phase66-aggregate.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
